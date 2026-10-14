@@ -42,7 +42,7 @@
     "@types/cors": "^2.8.19",
     "@types/express": "^5.0.4",
     "@types/morgan": "^1.9.10",
-    "@types/node": "^24.9.1",
+    "@types/node": "^24.19.2",
     "pino-pretty": "^13.1.2",
     "prisma": "^6.18.0",
     "tsc-alias": "^1.8.16",
