@@ -1,0 +1,660 @@
+// prisma/schema.prisma
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Log {
+  id        String   @id @default(uuid())
+  level     String   @default("info")
+  message   String
+  meta      Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  service   String?  @default("backend")
+  userId    String?
+  user      User?    @relation(fields: [userId], references: [id])
+  ip        String?
+  userAgent String?
+  endpoint  String?
+
+  @@index([createdAt])
+  @@index([level])
+  @@index([service])
+  @@index([userId])
+  @@map("logs")
+}
+
+enum RoleName {
+  ADMIN
+  SUPERVISOR
+  SENIOR
+  TELECALLER
+  FIELD_AGENT
+}
+
+enum LeadStatus {
+  NEW
+  CONTACTED
+  FOLLOW_UP
+  POSTPONED
+  ASSIGNED_TO_SENIOR
+  ASSIGNED_TO_SUPERVISOR
+  ASSIGNED_TO_FIELD
+  VISIT_SCHEDULED
+  VISITED
+  CONVERTED
+  LOST
+  INVALID
+  ARCHIVED
+  INTERESTED_CLIENT
+  FILED_VISIT_FOLLOW_UP
+}
+
+enum NoteType {
+  CALL
+  MESSAGE
+  VISIT_REPORT
+  SYSTEM
+  INTERNAL
+}
+
+enum StorageEngine {
+  LOCAL
+  S3
+}
+
+enum GalleryItemType {
+  IMAGE
+  VIDEO
+}
+
+/**
+ * Models
+ */
+
+model User {
+  id           String    @id @default(uuid())
+  email        String    @unique
+  name         String?
+  phone        String?
+  dob          DateTime?
+  passwordHash String
+  accessToken  String?
+  role         Role      @relation(fields: [roleId], references: [id])
+  roleId       String
+
+  // Work location where user is appointed
+  workLocation   Location? @relation(fields: [workLocationId], references: [id])
+  workLocationId String?
+
+  profile           AgentProfile?
+  profileImagePath  String?
+  isActive          Boolean       @default(true)
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+
+  isDeleted     Boolean        @default(false)
+
+  // explicit back-relations for leads
+  ownedLeads     Lead[] @relation("Lead_currentOwner")
+  createdLeads   Lead[] @relation("Lead_createdBy")
+  convertedLeads Lead[] @relation("Lead_convertedBy")
+
+  // import jobs uploaded by this user
+  uploadedJobs ImportJob[] @relation("User_ImportJobs")
+
+  // assignments where user is the assignee
+  assignments     LeadAssignment[] @relation("AgentAssignments")
+  // assignments where user performed the assign action (assignedBy)
+  assignmentsMade LeadAssignment[] @relation("AssignedByRelation")
+
+  // events and notes created by this user
+  eventsCreated LeadEvent[] @relation("EventsCreated")
+  notesCreated  LeadNote[]  @relation("NotesCreated")
+
+  // field visits where this user acted as the field agent
+  fieldVisits FieldVisit[] @relation("AgentFieldVisits")
+
+  // field visits performed by this user as agent
+  // (removed assignedFieldVisits relation as FieldVisit is now independent)
+
+  // password reset requests
+  passwordResetRequests PasswordResetRequest[]
+
+  // attendance records
+  attendanceRecords Attendance[]
+
+  // Logs created by this user
+  logs Log[]
+
+  // Client login documents uploaded by this user
+  clientLoginDocuments ClientLoginDocument[]
+
+  @@index([roleId])
+  @@index([workLocationId])
+  @@index([isActive])
+  @@index([createdAt])
+}
+
+model Location {
+  id        String   @id @default(uuid())
+  name      String // e.g., "Mumbai Office", "Delhi Branch"
+  address   String?
+  city      String?
+  state     String?
+  pincode   String?
+  country   String?  @default("India")
+  latitude  Float?
+  longitude Float?
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Users appointed at this location
+  users User[]
+
+  @@index([isActive])
+  @@index([city])
+}
+
+model LoanType {
+  id          String   @id @default(uuid())
+  name        String   @unique // e.g., "Home Loan", "Personal Loan", "Business Loan"
+  description String?
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  // Client logins associated with this loan type
+  clientLogins ClientLogin[] @relation("LoanTypeReference")
+  
+  // Field visits associated with this loan type
+  fieldVisits FieldVisit[]
+
+  @@index([isActive])
+  @@index([name])
+}
+
+model PartnerBank {
+  id          String   @id @default(uuid())
+  name        String   @unique // e.g., "HDFC Bank", "ICICI Bank", "SBI"
+  description String?
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  // Client logins associated with this partner bank
+  clientLogins ClientLogin[] @relation("PartnerBankReference")
+
+  @@index([isActive])
+  @@index([name])
+}
+
+model SM {
+  id        String   @id @default(uuid())
+  name      String   @unique // e.g., "John Doe", "Jane Smith"
+  email     String?
+  phone     String?
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Client logins associated with this sales manager
+  clientLogins ClientLogin[] @relation("SalesManagerReference")
+
+  @@index([isActive])
+  @@index([name])
+}
+
+model Role {
+  id          String           @id @default(uuid())
+  name        String           @unique
+  description String?
+  permissions RolePermission[]
+  users       User[]
+}
+
+model RolePermission {
+  id           String      @id @default(uuid())
+  role         Role        @relation(fields: [roleId], references: [id])
+  roleId       String
+  // optional direct link to Permission for richer metadata
+  permission   Permission? @relation(fields: [permissionId], references: [id])
+  permissionId String?
+  // denormalized for quick checks
+  resource     String
+  action       String
+  createdAt    DateTime    @default(now())
+
+  @@index([roleId])
+}
+
+model Permission {
+  id          String           @id @default(uuid())
+  name        String
+  description String?
+  category    String?
+  module      String?
+  action      String
+  resource    String
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+  roles       RolePermission[]
+
+  @@index([resource, action])
+}
+
+model AgentProfile {
+  id     String    @id @default(uuid())
+  user   User      @relation(fields: [userId], references: [id])
+  userId String    @unique
+  phone  String?
+  team   String?
+  doj    DateTime?
+  meta   Json?
+}
+
+/**
+ * Attendance - tracks employee check-in/check-out records
+ */
+model Attendance {
+  id     String @id @default(uuid())
+  user   User   @relation(fields: [userId], references: [id])
+  userId String
+
+  // Date for the attendance record (YYYY-MM-DD)
+  date DateTime @db.Date
+
+  // Check-in details
+  checkInTime     DateTime?
+  checkInLat      Float?
+  checkInLng      Float?
+  checkInLocation String?   @db.Text // Full address string
+
+  // Check-out details
+  checkOutTime     DateTime?
+  checkOutLat      Float?
+  checkOutLng      Float?
+  checkOutLocation String?   @db.Text // Full address string
+
+  // Status and metadata
+  status    String  @default("CHECKED_IN") // CHECKED_IN, CHECKED_OUT, ABSENT
+  workHours Float? // Calculated work hours
+  remarks   String?
+  metadata  Json?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([userId, date], name: "unique_user_date_attendance")
+  @@index([userId])
+  @@index([date])
+  @@index([status])
+}
+
+/**
+ * ImportJob - tracks uploaded XLSX/CSV files and progress
+ */
+model ImportJob {
+  id           String   @id @default(uuid())
+  fileName     String
+  filePath     String
+  uploadedById String?
+  // relation name: User_ImportJobs, matched with User.uploadedJobs
+  uploadedBy   User?    @relation("User_ImportJobs", fields: [uploadedById], references: [id])
+  status       String   @default("PENDING") // PENDING | RUNNING | DONE | FAILED
+  totalRows    Int?
+  processed    Int      @default(0)
+  errors       Int      @default(0)
+  metadata     Json?
+  createdAt    DateTime @default(now())
+
+  leads Lead[] @relation("ImportLeads")
+
+  @@index([uploadedById])
+}
+
+/**
+ * Lead - canonical lead row; history lives in assignments, events, notes, visits
+ */
+model Lead {
+  id          String     @id @default(uuid())
+  tenantId    String?
+  externalId  String?
+  importJobId String?
+  importJob   ImportJob? @relation("ImportLeads", fields: [importJobId], references: [id])
+
+  firstName      String?
+  lastName       String?
+  email          String?
+  phone          String?
+  secondaryPhone String?
+  address        String?
+  city           String?
+  state          String?
+  pincode        String?
+
+  // Source tracking - who/what created this lead
+  sourceName String? // Name of the source entity (user name, company name, etc.)
+  sourceId   String? // ID of the source entity
+  sourceType String? // Type: ADMIN, FIELD_AGENT, COMPANY, IMPORT, etc.
+
+  score           Float?     @default(0)
+  status          LeadStatus @default(NEW)
+  statusUpdatedAt DateTime?
+
+  // Conversion tracking
+  convertedBy   User?     @relation("Lead_convertedBy", fields: [convertedById], references: [id])
+  convertedById String?
+  convertedAt   DateTime?
+
+  // Disambiguated relations to User:
+  currentOwnerId String?
+  currentOwner   User?   @relation("Lead_currentOwner", fields: [currentOwnerId], references: [id])
+
+  createdById String?
+  createdBy   User?   @relation("Lead_createdBy", fields: [createdById], references: [id])
+
+  createdAt    DateTime         @default(now())
+  updatedAt    DateTime         @updatedAt
+  isDeleted    Boolean          @default(false)
+  metadata     Json?
+  tags         LeadTag[]
+  assignments  LeadAssignment[]
+  events       LeadEvent[]
+  notes        LeadNote[]
+  // visits removed - FieldVisit is now independent
+  clientLogins ClientLogin[]
+
+  @@unique([tenantId, externalId], name: "unique_tenant_external")
+  @@index([tenantId, status])
+  @@index([createdAt])
+  @@index([currentOwnerId])
+  @@index([convertedById])
+  @@index([convertedAt])
+}
+
+model LeadTag {
+  id     String @id @default(uuid())
+  lead   Lead   @relation(fields: [leadId], references: [id])
+  leadId String
+  value  String
+
+  @@index([value])
+}
+
+/**
+ * LeadAssignment - history of assignments / reassignments
+ */
+model LeadAssignment {
+  id     String @id @default(uuid())
+  lead   Lead   @relation(fields: [leadId], references: [id])
+  leadId String
+
+  // assignedTo: who is expected to work the lead (agent)
+  assignedTo   User?   @relation("AgentAssignments", fields: [assignedToId], references: [id])
+  assignedToId String?
+
+  // assignedBy: who performed the assignment (could be admin/senior/system)
+  assignedBy   User?   @relation("AssignedByRelation", fields: [assignedById], references: [id])
+  assignedById String?
+
+  fromRole   RoleName?
+  toRole     RoleName?
+  reason     String?
+  mode       String? // manual, auto, bulk, import
+  assignedAt DateTime  @default(now())
+  active     Boolean   @default(true)
+  metadata   Json?
+
+  @@index([leadId])
+  @@index([assignedToId])
+  @@index([assignedById])
+}
+
+/**
+ * LeadEvent - status changes, followups, conversions
+ */
+model LeadEvent {
+  id          String      @id @default(uuid())
+  lead        Lead        @relation(fields: [leadId], references: [id])
+  leadId      String
+  eventType   String
+  oldStatus   LeadStatus?
+  newStatus   LeadStatus?
+  note        String?
+  // createdBy: user who triggered the event (telecaller, senior, admin)
+  createdBy   User?       @relation("EventsCreated", fields: [createdById], references: [id])
+  createdById String?
+  createdAt   DateTime    @default(now())
+  scheduledAt DateTime?
+  scheduleLocation String?
+  scheduleReason String?
+
+  @@index([leadId])
+  @@index([createdAt])
+}
+
+/**
+ * LeadNote - call logs, transcripts, internal notes
+ */
+model LeadNote {
+  id        String   @id @default(uuid())
+  lead      Lead     @relation(fields: [leadId], references: [id])
+  leadId    String
+  author    User?    @relation("NotesCreated", fields: [authorId], references: [id])
+  authorId  String?
+  type      NoteType @default(CALL)
+  content   String
+  createdAt DateTime @default(now())
+
+  @@index([leadId])
+  @@index([authorId])
+}
+
+/**
+ * FieldVisit - Simple independent field visit records by agents
+ * KISS principle: No lead relation, just client info and proof
+ */
+model FieldVisit {
+  id     String @id @default(uuid())
+  
+  // Agent who performed the visit
+  agent   User    @relation("AgentFieldVisits", fields: [agentId], references: [id])
+  agentId String
+
+  // Client information
+  clientFirstName String
+  clientLastName  String
+  clientLocation  String // Address/location description
+
+  // Location coordinates and string (like attendance check-in)
+  latitude        Float?
+  longitude       Float?
+  locationString  String? // Place name from geocoding
+
+  // Loan type from master
+  loanType   LoanType? @relation(fields: [loanTypeId], references: [id])
+  loanTypeId String?
+
+  // Visit status
+  status String @default("PENDING") // PENDING, COMPLETED, REJECTED
+
+  // Single image attachment (stored on server)
+  imagePath String? // Relative path to compressed webp image
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([agentId])
+  @@index([loanTypeId])
+  @@index([status])
+  @@index([createdAt])
+}
+
+/**
+ * Attachment model removed - FieldVisit now stores image path directly
+ * Keeping this comment for reference in case needed for migration
+ */
+
+model PasswordResetRequest {
+  id          String    @id @default(uuid())
+  userId      String?
+  user        User?     @relation(fields: [userId], references: [id])
+  phone       String
+  name        String
+  status      String    @default("PENDING") // PENDING, APPROVED, REJECTED
+  requestedAt DateTime  @default(now())
+  resolvedAt  DateTime?
+  resolvedBy  String?
+  ipAddress   String?
+  userAgent   String?
+
+  @@index([userId])
+  @@index([phone])
+  @@index([status])
+}
+
+/**
+ * ClientLogin - onboarding details for converted leads
+ * Can be created by Senior and Supervisor roles
+ */
+model ClientLogin {
+  id        String     @id @default(uuid())
+  
+  // Relations
+  lead      Lead       @relation(fields: [leadId], references: [id])
+  leadId    String
+  
+  loanType   LoanType?    @relation("LoanTypeReference", fields: [loanTypeId], references: [id])
+  loanTypeId String?
+  
+  partnerBank   PartnerBank? @relation("PartnerBankReference", fields: [partnerBankId], references: [id])
+  partnerBankId String?
+  
+  sm   SM?     @relation("SalesManagerReference", fields: [smId], references: [id])
+  smId String?
+  
+  // Creator info
+  createdByName String
+  createdById   String
+  
+  // Updater info
+  updatedByName String?
+  updatedById   String?
+  
+  // Converted by info (user who converted the associated lead)
+  convertedByName String?
+  convertedById   String?
+  
+  // Other fields remain same
+  clientName String
+  bankLocation String?
+  loseNo       String? // Loan sequence number
+  loginDate    DateTime?
+  loginAmount  Float?
+  disbAmount   Float? // Disbursement amount
+  roi          Float? // Rate of Interest
+  tenure       Int? // Tenure in months
+
+  // Disbursement details
+  disbursedDate DateTime?
+  smName        String? // Sales Manager name (legacy field, can be removed later)
+
+  // Insurance details
+  insuranceAmount Float?
+  insuranceName   String?
+
+  // Documents
+  customerDocuments Json? // Array of document URLs/paths
+
+  // EMI details
+  emiStartDate DateTime?
+  emiEndDate   DateTime?
+
+  // Status and remarks
+  status       String  @default("PENDING") // PENDING, APPROVED, REJECTED
+  rejectRemark String?
+  remarks      String? // Admin only remarks
+
+  // Audit fields
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  // Related uploaded documents
+  documents ClientLoginDocument[]
+
+  @@index([leadId])
+  @@index([loanTypeId])
+  @@index([partnerBankId])
+  @@index([smId])
+  @@index([status])
+  @@index([loginDate])
+  @@index([createdAt])
+}
+
+model ClientLoginDocument {
+  id            String      @id @default(uuid())
+  clientLogin   ClientLogin @relation(fields: [clientLoginId], references: [id])
+  clientLoginId String
+
+  title    String
+  filePath String
+  mimeType String?
+  size     Int?
+
+  uploadedBy   User?   @relation(fields: [uploadedById], references: [id])
+  uploadedById String?
+
+  createdAt DateTime @default(now())
+
+  @@index([clientLoginId])
+}
+
+model GalleryItem {
+  id            String          @id @default(uuid())
+  type          GalleryItemType
+  title         String
+  filePath      String
+  thumbnailPath String
+  isActive      Boolean         @default(true)
+  createdAt     DateTime        @default(now())
+  updatedAt     DateTime        @updatedAt
+
+  @@index([type])
+  @@index([createdAt])
+}
+
+/**
+ * ContactFormSubmission - completely separate from the Lead table.
+ * Stores raw enquiries submitted via the public /contact-us page.
+ * Admins review these in the Contact Leads panel and can export/upload
+ * them as proper leads from there. The Lead table is never touched.
+ */
+model ContactFormSubmission {
+  id        String   @id @default(uuid())
+
+  firstName String
+  lastName  String?
+  email     String?
+  phone     String
+  address   String
+  city      String
+  state     String?
+  pincode   String?
+
+  // Extra context captured at submission time
+  ipAddress String?
+  userAgent String?
+
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+  @@index([phone])
+  @@map("contact_form_submissions")
+}
