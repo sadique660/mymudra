@@ -1,4 +1,5 @@
 import { PrismaClient } from "@prisma/client";
+import { ENV } from "../../config/env.js";
 
 const globalForPrisma = global as unknown as { prisma: PrismaClient };
 
@@ -8,7 +9,7 @@ export const prisma =
     log: ["query", "error", "warn"], // helpful for dev
     datasources: {
       db: {
-        url: process.env.DATABASE_URL || "",
+        url: ENV.DATABASE_URL,
       },
     },
   });
