@@ -217,6 +217,8 @@ model Role {
   description String?
   permissions RolePermission[]
   users       User[]
+
+  @@map("role")
 }
 
 model RolePermission {

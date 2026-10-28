@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { useState, useEffect, useCallback } from 'react';
 import { Globe, Search, Download, ChevronLeft, ChevronRight, Loader2, AlertCircle, Users } from 'lucide-react';
@@ -70,12 +70,12 @@ export function ContactLeadsPage() {
             const allLeads = await exportAllContactFormLeads();
 
             const workbook = new ExcelJS.Workbook();
-            workbook.creator = 'MyMudra Admin';
+            workbook.creator = 'Multico Financial Services Admin';
             workbook.created = new Date();
 
             const worksheet = workbook.addWorksheet('Contact Form Leads');
 
-            // Columns matching lead upload template — no timestamp
+            // Columns matching lead upload template â€” no timestamp
             worksheet.columns = [
                 { header: 'firstName', key: 'firstName', width: 18 },
                 { header: 'lastName', key: 'lastName', width: 18 },
@@ -99,7 +99,7 @@ export function ContactLeadsPage() {
             headerRow.alignment = { vertical: 'middle', horizontal: 'center' };
             headerRow.height = 20;
 
-            // Add data rows — 9 columns, no timestamp
+            // Add data rows â€” 9 columns, no timestamp
             allLeads.forEach((lead) => {
                 worksheet.addRow({
                     firstName: lead.firstName || '',
@@ -175,7 +175,7 @@ export function ContactLeadsPage() {
                     ) : (
                         <Download className="w-4 h-4" />
                     )}
-                    {isExporting ? 'Exporting…' : `Export All as XLSX (${total})`}
+                    {isExporting ? 'Exportingâ€¦' : `Export All as XLSX (${total})`}
                 </button>
             </div>
 
@@ -201,7 +201,7 @@ export function ContactLeadsPage() {
                     <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
                     <input
                         type="text"
-                        placeholder="Search by name, phone or email…"
+                        placeholder="Search by name, phone or emailâ€¦"
                         value={searchInput}
                         onChange={(e) => setSearchInput(e.target.value)}
                         className="w-full pl-10 pr-4 py-2.5 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none"
@@ -263,7 +263,7 @@ export function ContactLeadsPage() {
                                 <tr>
                                     <td colSpan={9} className="px-4 py-16 text-center">
                                         <Loader2 className="w-8 h-8 text-blue-500 animate-spin mx-auto" />
-                                        <p className="text-sm text-gray-400 mt-3">Loading leads…</p>
+                                        <p className="text-sm text-gray-400 mt-3">Loading leadsâ€¦</p>
                                     </td>
                                 </tr>
                             ) : leads.length === 0 ? (
@@ -295,7 +295,7 @@ export function ContactLeadsPage() {
                                                         {lead.email}
                                                     </a>
                                                 ) : (
-                                                    <span className="text-gray-300">—</span>
+                                                    <span className="text-gray-300">â€”</span>
                                                 )}
                                             </td>
                                             <td className="px-4 py-3">
@@ -305,8 +305,8 @@ export function ContactLeadsPage() {
                                             </td>
                                             <td className="px-4 py-3 text-gray-600 max-w-[220px] truncate" title={lead.address}>{lead.address}</td>
                                             <td className="px-4 py-3 text-gray-700">{lead.city}</td>
-                                            <td className="px-4 py-3 text-gray-600">{lead.state || <span className="text-gray-300">—</span>}</td>
-                                            <td className="px-4 py-3 text-gray-600">{lead.pincode || <span className="text-gray-300">—</span>}</td>
+                                            <td className="px-4 py-3 text-gray-600">{lead.state || <span className="text-gray-300">â€”</span>}</td>
+                                            <td className="px-4 py-3 text-gray-600">{lead.pincode || <span className="text-gray-300">â€”</span>}</td>
                                             <td className="px-4 py-3 text-gray-500 text-xs whitespace-nowrap">
                                                 {formatDate(lead.createdAt)}
                                             </td>
@@ -322,7 +322,7 @@ export function ContactLeadsPage() {
                 {!isLoading && totalPages > 1 && (
                     <div className="flex items-center justify-between px-4 py-3 border-t border-gray-200 bg-gray-50">
                         <p className="text-sm text-gray-500">
-                            Showing <span className="font-medium text-gray-700">{(currentPage - 1) * PAGE_LIMIT + 1}</span>–
+                            Showing <span className="font-medium text-gray-700">{(currentPage - 1) * PAGE_LIMIT + 1}</span>â€“
                             <span className="font-medium text-gray-700">{Math.min(currentPage * PAGE_LIMIT, total)}</span>{' '}
                             of <span className="font-medium text-gray-700">{total}</span> results
                         </p>
@@ -346,7 +346,7 @@ export function ContactLeadsPage() {
                                 }, [])
                                 .map((p, i) =>
                                     p === 'ellipsis' ? (
-                                        <span key={`ellipsis-${i}`} className="px-1 text-gray-400 text-sm">…</span>
+                                        <span key={`ellipsis-${i}`} className="px-1 text-gray-400 text-sm">â€¦</span>
                                     ) : (
                                         <button
                                             key={p}

@@ -1,6 +1,6 @@
-export const siteData = {
+﻿export const siteData = {
     company: {
-        name: "My Mudra Fincorp Pvt Ltd",
+        name: "Multico Financial Services",
         email: "info@mymudrajharkhand.in",
         phone: "+91-XXXXXXXXXX",
         address: "Daltonganj"
@@ -11,25 +11,25 @@ export const siteData = {
             id: 1,
             title: "Personal Loans",
             description: "Flexible personal loans for all your needs",
-            icon: "💰"
+            icon: "ðŸ’°"
         },
         {
             id: 2,
             title: "Business Loans",
             description: "Fuel your business growth with our financing",
-            icon: "🏢"
+            icon: "ðŸ¢"
         },
         {
             id: 3,
             title: "Home Loans",
             description: "Make your dream home a reality",
-            icon: "🏠"
+            icon: "ðŸ "
         },
         {
             id: 4,
             title: "Education Loans",
             description: "Invest in your future with education financing",
-            icon: "🎓"
+            icon: "ðŸŽ“"
         }
     ],
 
@@ -45,7 +45,7 @@ export const siteData = {
 
     appDownload: {
         playStore: "#", // Commented out for now
-        apk: "/My Mudra Jharkhand.apk"
+        apk: "/Multico Financial Services Jharkhand.apk"
     }
 };
 

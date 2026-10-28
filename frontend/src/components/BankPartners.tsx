@@ -1,4 +1,4 @@
-'use client'
+﻿'use client'
 
 import PartnersCarousel from '@/shared/ui/partner-carousel/PartnerCarousel'
 import { ChevronRight } from 'lucide-react'
@@ -16,11 +16,11 @@ export default function BankPartners() {
         <div className="text-center mb-16">
           <div className="inline-flex items-center gap-3 mb-6">
             <div className="w-12 h-px bg-gradient-to-r from-transparent to-teal-500"></div>
-            <div className="text-teal-600">🏦</div>
+            <div className="text-teal-600">ðŸ¦</div>
             <div className="w-12 h-px bg-gradient-to-l from-transparent to-teal-500"></div>
           </div>
           <h2 className="text-3xl md:text-4xl font-bold text-blue-900 mb-4">
-            My Mudra has a Strategic Association with{' '}
+            Multico Financial Services has a Strategic Association with{' '}
             <span className="text-teal-600">Top Banks and NBFCs</span>
           </h2>
           <p className="text-gray-600 max-w-3xl mx-auto text-lg">

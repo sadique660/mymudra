@@ -1,4 +1,4 @@
-import Link from 'next/link'
+﻿import Link from 'next/link'
 import { Phone, Mail, MapPin, Facebook, Twitter, Linkedin, Instagram, Youtube } from 'lucide-react'
 import Image from 'next/image'
 
@@ -21,7 +21,7 @@ export default function Footer() {
 
   const support = [
     { name: 'Download Android App', href: '/app-release.apk', download: true },
-    // { name: 'Download Desktop App', href: '/MyMudra Desktop Application.zip', download: true },
+    // { name: 'Download Desktop App', href: '/Multico Financial Services Desktop Application.zip', download: true },
     { name: 'Admin', href: '/login', target: '_blank' },
     { name: 'Staff Login', href: '/client-login', target: '_blank' },
     { name: 'Official Mail', href: 'https://webmail.mymudrajharkhand.org', target: '_blank' },
@@ -39,13 +39,13 @@ export default function Footer() {
                 <div className="text-white font-bold text-xl">MM</div>
               </div>
               <div>
-                <div className="font-bold text-xl">MY MUDRA</div>
+                <div className="font-bold text-xl">MULTICO FINANCIAL SERVICES</div>
                 <div className="text-xs text-teal-300">Fincorp Limited</div>
               </div>
             </Link> */}
 
             <Link href="/" className="flex items-center gap-3 group h-[60px] w-[210px] rounded justify-center bg-white">
-              <Image src="/logo.webp" alt="Logo" width={200} height={100} />
+              <Image src="/logo.jpg" alt="Logo" width={200} height={100} />
             </Link>
 
 
@@ -58,7 +58,7 @@ export default function Footer() {
                 <Phone size={18} />
                 <span>+91 {process.env.NEXT_PUBLIC_CONTACT_MOBILE}</span>
               </a>
-              <a href="mailto:info@mudrajharkhand.org" className="flex items-center gap-3 text-gray-300 hover:text-teal-300 transition">
+              <a href="mailto:info@multicofinance.in" className="flex items-center gap-3 text-gray-300 hover:text-teal-300 transition">
                 <Mail size={18} />
                 <span>{process.env.NEXT_PUBLIC_CONTACT_EMAIL}</span>
               </a>
@@ -142,7 +142,7 @@ export default function Footer() {
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-6">
           <div className="flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-gray-300">
             <div>
-              © {currentYear} My Mudra Fincorp Limited. All rights reserved. <Link href="https://artisanssquarepvtltd.com/" target="_blank" className="hover:text-teal-300 transition">ASPL</Link>
+              © {currentYear} Multico Financial Services. All rights reserved. <Link href="https://artisanssquarepvtltd.com/" target="_blank" className="hover:text-teal-300 transition">ASPL</Link>
             </div>
             <div className="flex gap-6">
               <Link href="/privacy-policy" className="hover:text-teal-300 transition">Privacy Policy</Link>

@@ -1,4 +1,4 @@
-'use client'
+﻿'use client'
 
 import Link from 'next/link'
 import { useState, useEffect } from 'react'
@@ -39,7 +39,7 @@ export default function Header() {
               <Phone size={16} />
               <span>+91 {process.env.NEXT_PUBLIC_CONTACT_MOBILE}</span>
             </a>
-            <a href="mailto:info@mymudrajharkhand.org" className="flex items-center gap-2 hover:text-teal-300 transition">
+            <a href="mailto:info@multicofinance.in" className="flex items-center gap-2 hover:text-teal-300 transition">
               <Mail size={16} />
               <span>{process.env.NEXT_PUBLIC_CONTACT_EMAIL}</span>
             </a>
@@ -55,7 +55,7 @@ export default function Header() {
         <div className="flex justify-between items-center">
           {/* Logo */}
           <Link href="/" className="flex items-center gap-3 group">
-            <Image src="/logo.webp" alt="Logo" width={200} height={100} />
+            <Image src="/logo.jpg" alt="Logo" width={200} height={100} />
           </Link>
 
           {/* Desktop Navigation */}

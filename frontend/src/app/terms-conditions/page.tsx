@@ -1,11 +1,11 @@
-import Header from "@/components/Header";
+﻿import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 
 const termsSections = [
     {
         id: "intro",
         title: "Introduction",
-        content: "My Mudra Fincorp Limited provides Personal, Business, Student, and Home Loan services. By using our website and applying for loans, you accept these terms and conditions."
+        content: "Multico Financial Services provides Personal, Business, Student, and Home Loan services. By using our website and applying for loans, you accept these terms and conditions."
     },
     {
         id: "eligibility",
@@ -15,7 +15,7 @@ const termsSections = [
     {
         id: "application",
         title: "Loan Application & Approval",
-        content: "Loan applications require accurate information and proper documentation. Approval is subject to verification and is at the discretion of the lender. My Mudra Fincorp Limited does not guarantee loan approval."
+        content: "Loan applications require accurate information and proper documentation. Approval is subject to verification and is at the discretion of the lender. Multico Financial Services does not guarantee loan approval."
     },
     {
         id: "fees",
@@ -30,12 +30,12 @@ const termsSections = [
     {
         id: "company",
         title: "Website Obligations",
-        content: "My Mudra Fincorp Limited ensures the protection of user data, provides accurate loan information, and responds to queries in a timely manner."
+        content: "Multico Financial Services ensures the protection of user data, provides accurate loan information, and responds to queries in a timely manner."
     },
     {
         id: "disclaimer",
         title: "Disclaimers & Limitation of Liability",
-        content: "The website acts as a service platform and does not directly lend money. My Mudra Fincorp Limited is not responsible for financial losses or misuse of information. Liability is limited to the extent allowed by law."
+        content: "The website acts as a service platform and does not directly lend money. Multico Financial Services is not responsible for financial losses or misuse of information. Liability is limited to the extent allowed by law."
     },
     {
         id: "privacy",
@@ -68,7 +68,7 @@ export default function TermsConditions() {
                     <div className="text-center mb-16">
                         <h1 className="text-3xl md:text-4xl font-bold text-blue-900 mb-4">Terms & Conditions</h1>
                         <p className="text-gray-600 max-w-2xl mx-auto text-lg">
-                            Welcome to My Mudra Fincorp Limited. By using our website and applying for our loans, you agree to the following terms and conditions.
+                            Welcome to Multico Financial Services. By using our website and applying for our loans, you agree to the following terms and conditions.
                         </p>
                     </div>
 

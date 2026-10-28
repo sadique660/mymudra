@@ -1,4 +1,4 @@
-import { Shield, ThumbsUp, TrendingDown, Clock, Users, Award } from 'lucide-react'
+﻿import { Shield, ThumbsUp, TrendingDown, Clock, Users, Award } from 'lucide-react'
 import Link from 'next/link'
 
 export default function WhyChoose() {
@@ -46,7 +46,7 @@ export default function WhyChoose() {
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
           <h2 className="text-3xl md:text-4xl font-bold text-blue-900 mb-4">
-            Why Choose <span className="text-teal-600">My Mudra</span>
+            Why Choose <span className="text-teal-600">Multico Financial Services</span>
           </h2>
           <p className="text-gray-600 max-w-2xl mx-auto text-lg">
             We are committed to providing you with the best loan experience through our customer-first approach
@@ -92,7 +92,7 @@ export default function WhyChoose() {
         <div className="mt-16 bg-gradient-to-r from-teal-500 to-blue-600 rounded-3xl p-12 text-center text-white shadow-xl">
           <h3 className="text-3xl font-bold mb-4">Ready to Get Started?</h3>
           <p className="text-lg mb-8 opacity-90 max-w-2xl mx-auto">
-            Join thousands of satisfied customers who have achieved their financial goals with My Mudra Fincorp
+            Join thousands of satisfied customers who have achieved their financial goals with Multico Financial Services
           </p>
           <Link href="/contact-us" target='_blank' className="inline-block bg-white text-teal-600 px-8 py-4 rounded-lg font-semibold hover:shadow-xl hover:scale-105 transition-all duration-300">
             Apply for Loan Now

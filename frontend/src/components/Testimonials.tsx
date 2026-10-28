@@ -1,4 +1,4 @@
-'use client'
+﻿'use client'
 
 import { useState, useEffect } from 'react'
 import { Star, Quote, ChevronLeft, ChevronRight } from 'lucide-react'
@@ -27,7 +27,7 @@ export default function Testimonials() {
       name: 'Anita Verma',
       role: 'Software Engineer',
       rating: 5,
-      text: 'My home loan journey with My Mudra was smooth. They helped me fulfill my dream of owning a house with great EMI options.',
+      text: 'My home loan journey with Multico Financial Services was smooth. They helped me fulfill my dream of owning a house with great EMI options.',
       avatar: 'AV',
       color: 'from-purple-500 to-purple-600',
     },

@@ -1,4 +1,4 @@
-'use client'
+﻿'use client'
 
 import { useState, useEffect } from 'react'
 import { ArrowRight, Shield, Clock, CheckCircle } from 'lucide-react'
@@ -11,7 +11,7 @@ export default function Hero() {
   const slides = [
     {
       title: 'Seeking a Professional Loan?',
-      subtitle: 'Loans for Practice! Apply for a professional loan with My Mudra Fincorp. Get enhanced and secure process makes borrowing convenient and funding your pursuits rewarding.',
+      subtitle: 'Loans for Practice! Apply for a professional loan with Multico Financial Services. Get enhanced and secure process makes borrowing convenient and funding your pursuits rewarding.',
     },
     {
       title: 'Get Your Dream Home Loan',

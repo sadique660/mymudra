@@ -1,4 +1,4 @@
-import PartnersCarousel from '@/shared/ui/partner-carousel/PartnerCarousel';
+﻿import PartnersCarousel from '@/shared/ui/partner-carousel/PartnerCarousel';
 
 export default function About() {
     return (
@@ -13,7 +13,7 @@ export default function About() {
                                 <div className="w-16 h-px bg-gray-300"></div>
                             </div>
                             <h2 className="text-4xl md:text-5xl font-light text-gray-900 mb-8">
-                                About <span className="text-blue-600 font-normal">My Mudra Fincorp</span>
+                                About <span className="text-blue-600 font-normal">Multico Financial Services</span>
                             </h2>
                             <div className="space-y-6">
                                 <p className="text-lg text-gray-600 leading-relaxed font-light">
@@ -39,7 +39,7 @@ export default function About() {
                             </div>
                         </div>
                         <div className="bg-gray-50 rounded-2xl p-12 h-96 flex items-center justify-center border border-gray-200">
-                            <div className="text-6xl opacity-60">📊</div>
+                            <div className="text-6xl opacity-60">ðŸ“Š</div>
                         </div>
                     </div>
                 </div>

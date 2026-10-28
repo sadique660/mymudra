@@ -20,11 +20,19 @@ export interface GalleryListResponse {
   totalPages: number;
 }
 
+export function normalizeGalleryTitle(title: string): string {
+  return title.replace(/my\s*mudra[a]*(?:\s*fincorp(?:\s*(?:limited|pvt\.?(?:\s*limited)?|india))?)?/gi, 'Multico Financial Services');
+}
+
+function normalizeGalleryItem(item: GalleryItem): GalleryItem {
+  return { ...item, title: normalizeGalleryTitle(item.title) };
+}
+
 export async function fetchLatestGalleryItems(limit: number = 8): Promise<GalleryItem[]> {
   const response = await api.get<{ items: GalleryItem[] }>(`/gallery`, {
     params: { limit },
   });
-  return response.data.items;
+  return response.data.items.map(normalizeGalleryItem);
 }
 
 export async function fetchGalleryItems(page: number = 1, pageSize: number = 12): Promise<GalleryListResponse> {
@@ -42,7 +50,7 @@ export async function fetchGalleryItems(page: number = 1, pageSize: number = 12)
 
   const { items, pagination } = response.data;
   return {
-    items,
+    items: items.map(normalizeGalleryItem),
     total: pagination.total,
     page: pagination.page,
     pageSize: pagination.pageSize,
@@ -64,7 +72,7 @@ export async function uploadGalleryItem(data: {
     headers: { 'Content-Type': 'multipart/form-data' },
   });
 
-  return response.data.item;
+  return normalizeGalleryItem(response.data.item);
 }
 
 export async function fetchAdminGalleryItems(
@@ -86,7 +94,7 @@ export async function fetchAdminGalleryItems(
 
   const { items, pagination } = response.data;
   return {
-    items,
+    items: items.map(normalizeGalleryItem),
     total: pagination.total,
     page: pagination.page,
     pageSize: pagination.pageSize,
@@ -99,7 +107,7 @@ export async function updateGalleryItem(
   data: { title?: string; isActive?: boolean },
 ): Promise<GalleryItem> {
   const response = await api.patch<{ item: GalleryItem }>(`/gallery/${id}`, data);
-  return response.data.item;
+  return normalizeGalleryItem(response.data.item);
 }
 
 export async function deleteGalleryItem(id: string): Promise<void> {

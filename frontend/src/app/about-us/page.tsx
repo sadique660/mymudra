@@ -1,4 +1,4 @@
-import Header from "@/components/Header";
+﻿import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 
 export default function AboutUs() {
@@ -6,7 +6,7 @@ export default function AboutUs() {
         {
             id: "story",
             title: "Our Story",
-            content: "Founded with a vision to democratize financial services, My Mudra Fincorp Limited has been a trusted partner for individuals and businesses seeking accessible and transparent loan solutions. Our journey began with the belief that everyone deserves financial empowerment.",
+            content: "Founded with a vision to democratize financial services, Multico Financial Services has been a trusted partner for individuals and businesses seeking accessible and transparent loan solutions. Our journey began with the belief that everyone deserves financial empowerment.",
             highlight: "Democratizing Finance",
             bg: "bg-gradient-to-r from-teal-50 to-blue-50",
             align: "text-left"
@@ -60,7 +60,7 @@ export default function AboutUs() {
             <section className="bg-gradient-to-br from-blue-50 via-teal-50 to-white pt-40 pb-16">
                 <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
                     <div className="text-center">
-                        <h1 className="text-4xl md:text-5xl font-bold text-blue-900 mb-6">About My Mudra Fincorp Limited</h1>
+                        <h1 className="text-4xl md:text-5xl font-bold text-blue-900 mb-6">About Multico Financial Services</h1>
                         <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
                             Discover our journey, our values, and our unwavering commitment to empowering your financial future through innovative and accessible loan solutions.
                         </p>

@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { ReduxProvider } from "@/store/ReduxProvider";
@@ -15,7 +15,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "My Mudra Fincorp Ltd",
+  title: "Multico Financial Services Ltd",
   description: "Your Trusted DSA Loan Partner - Quick, Easy, and Transparent Loan Solutions",
 };
 

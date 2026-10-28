@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { useEffect, useState } from 'react';
 import Header from '@/components/Header';
@@ -56,7 +56,7 @@ export default function GalleryPage() {
           <div className="flex items-center justify-between mb-8">
           <div>
             <h1 className="text-3xl font-bold text-gray-900">Gallery</h1>
-            <p className="mt-2 text-gray-600">Photos and videos from My Mudra activities and events.</p>
+            <p className="mt-2 text-gray-600">Photos and videos from Multico Financial Services activities and events.</p>
             </div>
           <button
             onClick={() => loadPage(1, false)}
