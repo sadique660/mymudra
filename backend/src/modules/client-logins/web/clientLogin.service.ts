@@ -1,7 +1,5 @@
 // src/modules/client-logins/web/clientLogin.service.ts
-import { Prisma, PrismaClient } from '@prisma/client';
-
-const prisma = new PrismaClient();
+import { prisma } from '../../../shared/utils/prismaClient.js';
 
 function parseClientLoginDate(value: string): Date {
   const raw = value.trim();
